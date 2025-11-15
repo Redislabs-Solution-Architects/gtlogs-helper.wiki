@@ -2,13 +2,30 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.5.1
+## Current Version: v1.5.3
 
-**Lightning-Fast Interactive Experience**
+**Directory Upload with Pattern Filtering**
 
 ---
 
 ## Recently Completed
+
+### v1.5.3 - Directory Upload
+
+- ✅ **Directory Upload** - Upload entire directories recursively
+  - Preserves directory structure in S3
+  - Pattern-based filtering with include/exclude wildcards
+  - Dry-run mode to preview uploads
+  - Real-time progress tracking for each file
+  - CLI arguments: `--dir`, `--include`, `--exclude`, `--dry-run`
+
+### v1.5.2 - Real-Time Progress Tracking
+
+- ✅ **Progress Bars** - Visual progress for uploads and downloads
+  - Live transfer speed indicators (MB/s)
+  - File size tracking (completed/total bytes)
+  - ETA calculation for remaining time
+  - Works with both single files and batch operations
 
 ### v1.5.x - Lightning-Fast UX
 
@@ -109,19 +126,10 @@ Development roadmap and feature priorities for GT Logs Helper.
 
 **Feature Development:**
 
-- **[ ] Directory Upload** - Upload entire directories recursively
-  - Preserve directory structure in S3
-  - Pattern-based filtering (e.g., exclude *.log files)
-  - Dry-run mode to preview uploads
-
 - **[ ] Upload Resume/Retry** - Handle interrupted uploads
   - Detect partially uploaded files
   - Resume from last successful file in batch
   - Automatic retry with exponential backoff
-
-- **[ ] Progress Bars** - Visual progress for large file transfers
-  - Show transfer speed and ETA
-  - Support for concurrent uploads
 
 ---
 
@@ -213,4 +221,4 @@ This roadmap is reviewed and updated with each release. Priorities may shift bas
 
 ---
 
-**Last Updated:** 2025-11-14 (v1.5.1 release + README overhaul planning)
+**Last Updated:** 2025-11-14 (v1.5.3 - Directory upload implementation)
