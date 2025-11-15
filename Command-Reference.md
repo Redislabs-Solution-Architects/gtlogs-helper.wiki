@@ -72,6 +72,15 @@ Complete command-line reference for GT Logs Helper.
 | N/A | `--set-profile` | Set default AWS profile | `--set-profile gt-logs` |
 | N/A | `--show-config` | Display current configuration | `--show-config` |
 
+### Resume/Retry Options (v1.6.0+)
+
+| Flag | Long Form | Description | Example |
+|------|-----------|-------------|---------|
+| N/A | `--max-retries` | Maximum retry attempts for failed transfers (default: 3) | `--max-retries 5` |
+| N/A | `--verify` | Verify uploads after completion (checks file size in S3) | `--verify` |
+| N/A | `--no-resume` | Ignore any saved state and start fresh | `--no-resume` |
+| N/A | `--clean-state` | Clean up state file and exit | `--clean-state` |
+
 ---
 
 ## Command Examples
@@ -402,6 +411,12 @@ s3://gt-logs/exa-to-gt/ZD-{ticket}-{jira}/
 
 # Set default profile (one-time)
 ./gtlogs-helper.py --set-profile gt-logs
+
+# Upload with retry and verification (v1.6.0+)
+./gtlogs-helper.py 145980 -f file.tar.gz --max-retries 5 --verify -e
+
+# Clean up state file
+./gtlogs-helper.py --clean-state
 ```
 
 ---
