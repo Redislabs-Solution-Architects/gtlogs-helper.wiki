@@ -2,13 +2,44 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.5.3
+## Current Version: v1.6.0
 
-**Directory Upload with Pattern Filtering**
+**Upload/Download Resume with Retry and Verification**
 
 ---
 
 ## Recently Completed
+
+### v1.6.0 - Upload/Download Resume
+
+- ✅ **Resume Capability** - Automatically resume interrupted uploads/downloads
+  - Persistent state tracking in `~/.gtlogs-state.json`
+  - Auto-prompt on startup to resume incomplete operations
+  - Per-file status tracking (pending, in_progress, completed, failed)
+  - Automatic cleanup on successful completion
+
+- ✅ **Automatic Retry** - Exponential backoff for failed transfers
+  - Configurable max retry attempts (default: 3)
+  - Exponential backoff: 1s, 2s, 4s, 8s... (max 60s)
+  - Per-file retry counters and error messages
+  - CLI argument: `--max-retries N`
+
+- ✅ **Upload Verification** - S3 file size validation
+  - Optional post-upload verification
+  - Compares local and S3 file sizes
+  - Automatic retry on verification failure
+  - Minimal overhead (single S3 API call)
+  - CLI argument: `--verify`
+
+- ✅ **State Management** - New CLI arguments
+  - `--no-resume` - Ignore saved state and start fresh
+  - `--clean-state` - Remove state file and exit
+  - Automatic state persistence across interruptions
+
+- ✅ **Critical Bug Fix** - Auto-update version comparison
+  - Fixed semantic versioning comparison
+  - Prevents downgrades to older versions
+  - Only updates when remote version > local version
 
 ### v1.5.3 - Directory Upload
 
@@ -124,13 +155,6 @@ Development roadmap and feature priorities for GT Logs Helper.
     - [Command Reference](Command-Reference) wiki page
     - [Getting Started](Getting-Started) wiki page
 
-**Feature Development:**
-
-- **[ ] Upload Resume/Retry** - Handle interrupted uploads
-  - Detect partially uploaded files
-  - Resume from last successful file in batch
-  - Automatic retry with exponential backoff
-
 ---
 
 ### Medium Priority
@@ -221,4 +245,4 @@ This roadmap is reviewed and updated with each release. Priorities may shift bas
 
 ---
 
-**Last Updated:** 2025-11-14 (v1.5.3 - Directory upload implementation)
+**Last Updated:** 2025-11-14 (v1.6.0 - Resume/retry functionality with verification)
