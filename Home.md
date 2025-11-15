@@ -12,9 +12,50 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 - ✅ **Download Mode** - Retrieve files from S3 using full paths or ticket IDs
 - ✅ **Batch Operations** - Upload or download multiple files simultaneously
 - ✅ **Directory Upload** - Upload entire directories with pattern filtering (v1.5.3+)
+- ✅ **Resume/Retry** - Automatic retry and resume for interrupted transfers (v1.6.0+)
 - ✅ **Auto-Authentication** - Automatic AWS SSO authentication handling
 - ✅ **Lightning-Fast UX** - Instant-response prompts with smart defaults
 - ✅ **Progress Tracking** - Real-time progress bars with speed and ETA (v1.5.2+)
+
+* * *
+
+## 🚀 Quick Start
+
+### Interactive Mode (Recommended)
+```bash
+./gtlogs-helper.py
+```
+
+### Upload Example
+```bash
+./gtlogs-helper.py 145980 RED-172041 -f /path/to/file.tar.gz --execute
+```
+
+### Directory Upload with Retry and Verification (v1.6.0+)
+```bash
+./gtlogs-helper.py 145980 --dir /path/to/directory --max-retries 5 --verify --execute
+```
+
+### Download Example
+```bash
+./gtlogs-helper.py --download ZD-145980
+```
+
+* * *
+
+## 🏷️ Latest Release
+
+**v1.6.0** - Upload/Download Resume with Retry and Verification
+
+**New in this release:**
+- 🔄 Resume interrupted uploads/downloads automatically
+- 🔁 Automatic retry with exponential backoff (configurable attempts)
+- ✅ Upload verification via S3 file size validation
+- 💾 Persistent state management across interruptions
+- 🎛️ New CLI arguments: `--max-retries`, `--verify`, `--no-resume`, `--clean-state`
+- 🐛 Critical bug fix: Auto-update now uses proper semantic versioning
+
+> **Note:** See [Roadmap](Roadmap) for all completed features and future plans.
 
 * * *
 
@@ -45,7 +86,7 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 
 * * *
 
-## 📚 Quick Links
+## 📚 Documentation
 
 ### 👥 User Documentation
 - **[Getting Started](Getting-Started)** - Installation and quick start guide
@@ -56,44 +97,6 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 - **[Development Guide](Development-Guide)** - Contributing and development guidelines
 - **[Testing](Testing)** - Testing documentation and guidelines
 - **[Roadmap](Roadmap)** - Feature roadmap and future plans
-
-* * *
-
-## 🚀 Quick Start
-
-### Interactive Mode (Recommended)
-```bash
-./gtlogs-helper.py
-```
-
-### Upload Example
-```bash
-./gtlogs-helper.py 145980 RED-172041 -f /path/to/file.tar.gz --execute
-```
-
-### Directory Upload Example
-```bash
-./gtlogs-helper.py 145980 --dir /path/to/directory --include "*.tar.gz" --dry-run
-```
-
-### Download Example
-```bash
-./gtlogs-helper.py --download ZD-145980
-```
-
-* * *
-
-## 🏷️ Current Version
-
-**v1.5.3** - Directory Upload with Pattern Filtering
-
-**Latest improvements:**
-- 📁 Upload entire directories with preserved structure
-- 🎯 Pattern-based file filtering (include/exclude wildcards)
-- 👀 Dry-run mode for previewing uploads
-- 📊 Real-time progress tracking for each file
-
-> **Note:** See [Roadmap](Roadmap) for completed features and future plans.
 
 * * *
 
