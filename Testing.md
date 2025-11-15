@@ -4,9 +4,9 @@ Comprehensive testing documentation for GT Logs Helper.
 
 ## Test Status
 
-**Current Version:** v1.5.1
+**Current Version:** v1.6.0
 **Last Updated:** 2025-11-14
-**Automated Tests:** ✅ 16/16 passing
+**Automated Tests:** ✅ 45/45 passing
 **Manual Tests:** ✅ Passing
 
 ---
@@ -47,7 +47,7 @@ python3 tests/test_suite.py
 
 # Expected output:
 # ✓ PASS - Test name
-# All tests completed: 16/16 passed
+# All tests completed: 45/45 passed
 ```
 
 ### Test Coverage
@@ -84,6 +84,30 @@ The automated test suite covers:
    - Profile persistence
    - History management
    - Config file handling
+
+7. **Directory Upload (v1.5.3+)**
+   - Recursive directory uploads
+   - Pattern-based filtering (include/exclude)
+   - Dry-run mode
+   - Directory structure preservation
+
+8. **Resume/Retry Functionality (v1.6.0+)**
+   - Automatic retry with exponential backoff
+   - Configurable max retry attempts
+   - --max-retries CLI argument validation
+   - Integration with batch and directory uploads
+
+9. **Upload Verification (v1.6.0+)**
+   - S3 file size validation
+   - --verify flag functionality
+   - Post-upload verification workflow
+   - Verification retry logic
+
+10. **State Management (v1.6.0+)**
+    - State file creation and cleanup
+    - --clean-state command
+    - --no-resume flag
+    - State persistence across interruptions
 
 ---
 
@@ -500,7 +524,7 @@ When reporting test results, include:
    - Terminal emulator
 
 2. **Test Status:**
-   - Automated tests: X/16 passed
+   - Automated tests: X/45 passed
    - Manual tests: List any failures
    - Edge cases: Note any issues
 
@@ -515,7 +539,7 @@ When reporting test results, include:
 
 Before each release:
 
-- [ ] All automated tests pass (16/16)
+- [ ] All automated tests pass (45/45)
 - [ ] Manual interactive mode tests pass
 - [ ] Keyboard controls tested (ESC, Ctrl+C, Ctrl+U, arrows)
 - [ ] Auto-submit prompts work (v1.5.x)
