@@ -26,6 +26,7 @@ This page provides detailed usage examples for common scenarios with GT Logs Hel
 For Redis Cloud environments without Engineering involvement.
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 1 (Upload)
@@ -36,16 +37,19 @@ For Redis Cloud environments without Engineering involvement.
 ```
 
 **Command-Line Mode:**
+
 ```bash
 ./gtlogs-helper.py 145980 -f /path/to/support_package.tar.gz --execute
 ```
 
 **Generated S3 Path:**
-```
+
+```text
 s3://gt-logs/zendesk-tickets/ZD-145980/support_package.tar.gz
 ```
 
 **When to use:**
+
 - Support package doesn't require Engineering review
 - Internal Redis Cloud troubleshooting
 - No Jira ticket associated with the issue
@@ -57,6 +61,7 @@ s3://gt-logs/zendesk-tickets/ZD-145980/support_package.tar.gz
 For Redis Cloud issues escalated to Engineering via RED or MOD Jira tickets.
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 1 (Upload)
@@ -67,6 +72,7 @@ For Redis Cloud issues escalated to Engineering via RED or MOD Jira tickets.
 ```
 
 **Command-Line Mode:**
+
 ```bash
 # Redis Enterprise bug (RED)
 ./gtlogs-helper.py 147823 RED-172041 -f ./support_pkg_cluster_1.tar.gz -e
@@ -76,11 +82,13 @@ For Redis Cloud issues escalated to Engineering via RED or MOD Jira tickets.
 ```
 
 **Generated S3 Path:**
-```
+
+```text
 s3://gt-logs/exa-to-gt/ZD-147823-RED-172041/support_pkg_cluster_1.tar.gz
 ```
 
 **When to use:**
+
 - Redis Cloud issues that require Engineering involvement
 - Sharing support packages via Jira (RED or MOD tickets)
 - **This tool is the primary/best method for this scenario**
@@ -92,6 +100,7 @@ s3://gt-logs/exa-to-gt/ZD-147823-RED-172041/support_pkg_cluster_1.tar.gz
 Upload multiple files to the same S3 destination simultaneously (v1.2.0+).
 
 **Command-Line Mode:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041 \
   -f file1.tar.gz \
@@ -101,6 +110,7 @@ Upload multiple files to the same S3 destination simultaneously (v1.2.0+).
 ```
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 1 (Upload)
@@ -113,6 +123,7 @@ Upload multiple files to the same S3 destination simultaneously (v1.2.0+).
 ```
 
 **Output:**
+
 ```text
 ======================================================================
 Batch Upload: 3 file(s)
@@ -146,6 +157,7 @@ Batch Upload Summary
 Download a specific file when you know the full S3 path.
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 2 (Download)
@@ -154,6 +166,7 @@ Download a specific file when you know the full S3 path.
 ```
 
 **Command-Line Mode:**
+
 ```bash
 ./gtlogs-helper.py --download \
   s3://gt-logs/zendesk-tickets/ZD-145980/debuginfo.tar.gz \
@@ -167,6 +180,7 @@ Download a specific file when you know the full S3 path.
 List available files in a directory and select which to download.
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 2 (Download)
@@ -176,12 +190,14 @@ List available files in a directory and select which to download.
 ```
 
 **Command-Line Mode:**
+
 ```bash
 # List files (interactive selection)
 ./gtlogs-helper.py --download ZD-145980
 ```
 
 **Example Output:**
+
 ```text
 🔍 Listing files in s3://gt-logs/zendesk-tickets/ZD-145980/...
 
@@ -205,6 +221,7 @@ Your selection: 1,2
 Quickly download all files from a directory using the `a` shortcut (v1.2.0+).
 
 **Interactive Mode:**
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 2 (Download)
@@ -214,6 +231,7 @@ Quickly download all files from a directory using the `a` shortcut (v1.2.0+).
 ```
 
 **Shortcut Keys:**
+
 - Press **a** to select all files
 - Press **Enter** with no selection to cancel
 
@@ -249,6 +267,7 @@ Step-by-step workflow for most users:
 ```
 
 **Benefits:**
+
 - Guided prompts reduce errors
 - Input validation catches mistakes early
 - Automatic authentication handling
@@ -281,6 +300,7 @@ For quick operations and scripting:
 ```
 
 **Benefits:**
+
 - Fast one-liner commands
 - Scriptable and automatable
 - No interactive prompts
@@ -324,6 +344,7 @@ echo "All uploads complete!"
 ### Zendesk ID Validation
 
 **Valid:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041        # ✓
 ./gtlogs-helper.py ZD-145980 RED-172041     # ✓
@@ -331,6 +352,7 @@ echo "All uploads complete!"
 ```
 
 **Invalid:**
+
 ```bash
 ./gtlogs-helper.py 145980abc RED-172041
 # ✗ Error: must be numerical only
@@ -344,6 +366,7 @@ echo "All uploads complete!"
 ### Jira ID Validation
 
 **Valid:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041        # ✓
 ./gtlogs-helper.py 145980 MOD-12345         # ✓
@@ -351,6 +374,7 @@ echo "All uploads complete!"
 ```
 
 **Invalid:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041abc
 # ✗ Error: numerical suffix required
@@ -367,12 +391,14 @@ echo "All uploads complete!"
 ### File Path Validation
 
 **Valid:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041 -f /existing/file.tar.gz      # ✓
 ./gtlogs-helper.py 145980 RED-172041 -f ~/Downloads/package.tar.gz # ✓
 ```
 
 **Invalid:**
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041 -f /nonexistent/file.tar.gz
 # ✗ Error: File does not exist
@@ -388,6 +414,7 @@ echo "All uploads complete!"
 Understanding the bucket organization:
 
 ### Without Jira (ZD-Only)
+
 ```text
 s3://gt-logs/
 └── zendesk-tickets/
@@ -400,6 +427,7 @@ s3://gt-logs/
 ```
 
 ### With Jira (Engineering Escalation)
+
 ```text
 s3://gt-logs/
 └── exa-to-gt/
@@ -416,6 +444,7 @@ s3://gt-logs/
 ## Quick Reference
 
 ### Upload Commands
+
 ```bash
 # ZD-only (no Jira)
 ./gtlogs-helper.py 145980 -f file.tar.gz --execute
@@ -428,6 +457,7 @@ s3://gt-logs/
 ```
 
 ### Download Commands
+
 ```bash
 # Download specific file
 ./gtlogs-helper.py --download s3://gt-logs/.../file.tar.gz
@@ -440,6 +470,7 @@ s3://gt-logs/
 ```
 
 ### Configuration
+
 ```bash
 # Set default profile
 ./gtlogs-helper.py --set-profile gt-logs

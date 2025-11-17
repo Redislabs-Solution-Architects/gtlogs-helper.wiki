@@ -52,7 +52,8 @@ You should see the current version number and an automatic update check.
 
 For convenient access from anywhere:
 
-**Option A: Shell Alias**
+#### Option A: Shell Alias
+
 ```bash
 # Add to ~/.zshrc or ~/.bashrc
 alias gtlogs="/path/to/gtlogs-helper/gtlogs-helper.py"
@@ -61,7 +62,8 @@ alias gtlogs="/path/to/gtlogs-helper/gtlogs-helper.py"
 source ~/.zshrc  # or source ~/.bashrc
 ```
 
-**Option B: Symbolic Link**
+#### Option B: Symbolic Link
+
 ```bash
 sudo ln -s /path/to/gtlogs-helper/gtlogs-helper.py /usr/local/bin/gtlogs
 ```
@@ -188,6 +190,7 @@ Execute this command now? (Y/n):
 ```
 
 Press **Enter** or **y** to upload. The tool will:
+
 1. Check AWS authentication
 2. Run `aws sso login` if needed
 3. Upload the file
@@ -245,11 +248,13 @@ Files will be downloaded with progress indicators.
 For quick operations without interactive prompts:
 
 ### Upload
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041 -f /path/to/file.tar.gz --execute
 ```
 
 ### Download
+
 ```bash
 ./gtlogs-helper.py --download ZD-145980 --output ~/Downloads/
 ```
@@ -263,11 +268,13 @@ For quick operations without interactive prompts:
 ## Common Issues
 
 ### Script Not Executable
+
 ```bash
 chmod +x gtlogs-helper.py
 ```
 
 ### AWS Authentication Expired
+
 ```bash
 aws sso login --profile gt-logs
 ```
@@ -275,7 +282,9 @@ aws sso login --profile gt-logs
 Or just run with `--execute` - the tool will authenticate automatically!
 
 ### Python Not Found
+
 Ensure Python 3 is installed:
+
 ```bash
 python3 --version
 ```
@@ -303,5 +312,8 @@ The tool creates two configuration files in your home directory:
 ## Support
 
 For questions or issues:
-- Contact: marko.trapani@redis.com
-- GitHub Issues: [github.com/markotrapani/gtlogs-helper/issues](https://github.com/markotrapani/gtlogs-helper/issues)
+
+- Contact: <marko.trapani@redis.com>
+- GitHub Issues: [gtlogs-helper issues][gh-issues]
+
+[gh-issues]: https://github.com/markotrapani/gtlogs-helper/issues

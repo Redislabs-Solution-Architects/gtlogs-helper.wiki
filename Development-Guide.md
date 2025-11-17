@@ -80,6 +80,7 @@ All markdown files must pass strict linting:
 - Use **reference-style links** for long URLs
 
 **Linting Commands:**
+
 ```bash
 # Install markdownlint-cli
 npm install -g markdownlint-cli
@@ -162,6 +163,7 @@ Feature requests are welcome! Please:
 ### Pull Request Process
 
 1. **Fork the repository** and create a feature branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -169,6 +171,7 @@ Feature requests are welcome! Please:
 2. **Make your changes** following coding standards
 
 3. **Test your changes:**
+
    ```bash
    # Run automated tests
    python3 tests/test_suite.py
@@ -178,17 +181,20 @@ Feature requests are welcome! Please:
    ```
 
 4. **Lint markdown files** (if documentation changed):
+
    ```bash
    markdownlint --fix '**/*.md' --ignore node_modules --ignore venv
    markdownlint '**/*.md' --ignore node_modules --ignore venv
    ```
 
 5. **Commit with clear messages:**
+
    ```bash
    git commit -m "feat: Add support for ENG- Jira prefix"
    ```
 
 6. **Push and submit pull request:**
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -308,18 +314,22 @@ print(f"[DEBUG] Return code: {result.returncode}")
 ### Common Issues
 
 **Issue:** Arrow keys trigger exit
+
 - **Cause:** ESC sequence timeout too short
 - **Fix:** Increase `VTIME` in terminal settings
 
 **Issue:** Terminal broken after script crash
+
 - **Cause:** Terminal settings not restored
 - **Fix:** Run `reset` command to restore terminal
 
 **Issue:** AWS authentication fails silently
+
 - **Cause:** Timeout too short or AWS CLI not in PATH
 - **Fix:** Check timeout in `check_aws_authentication()`
 
 **Issue:** File validation fails on valid paths
+
 - **Cause:** Path expansion issue or permissions
 - **Fix:** Check `os.path.expanduser()` and `os.path.exists()` results
 
@@ -338,6 +348,7 @@ Use conventional commit format:
 - `chore:` Maintenance tasks
 
 **Examples:**
+
 ```text
 feat: Add support for MOD- Jira prefix
 fix: Resolve path validation issue with spaces
@@ -385,16 +396,19 @@ See CLAUDE.md for detailed validation requirements.
 Two distinct S3 path structures exist for specific reasons:
 
 **Without Jira (ZD-Only):**
-```
+
+```text
 s3://gt-logs/zendesk-tickets/ZD-{ticket}/
 ```
 
 **With Jira (ZD + Jira):**
-```
+
+```text
 s3://gt-logs/exa-to-gt/ZD-{ticket}-{jira}/
 ```
 
-**Do not change** bucket names, path structures, or logic without explicit permission.
+**Do not change** bucket names, path structures, or logic without explicit
+permission.
 
 ### AWS Authentication Flow
 
@@ -405,9 +419,11 @@ Never skip authentication checks. Always provide clear user feedback during SSO 
 ## Questions?
 
 For questions or assistance:
+
 - Open an issue on GitHub
-- Contact: marko.trapani@redis.com
+- Contact: <marko.trapani@redis.com>
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+By contributing, you agree that your contributions will be licensed under the
+MIT License.
