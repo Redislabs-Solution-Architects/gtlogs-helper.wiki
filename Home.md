@@ -1,12 +1,14 @@
 # 📦 GT Logs Helper - Wiki
 
-Welcome to the **GT Logs Helper** wiki! This tool helps Redis Support engineers upload and download support packages to/from AWS S3.
+Welcome to the **GT Logs Helper** wiki! This tool helps Redis Support
+engineers upload and download support packages to/from AWS S3.
 
 * * *
 
 ## 🎯 What is GT Logs Helper?
 
-GT Logs Helper is a comprehensive command-line tool that streamlines the management of customer support packages with AWS S3. It provides:
+GT Logs Helper is a comprehensive command-line tool that streamlines the
+management of customer support packages with AWS S3. It provides:
 
 - ✅ **Upload Mode** - Generate S3 paths and upload files with proper formatting
 - ✅ **Download Mode** - Retrieve files from S3 using full paths or ticket IDs
@@ -22,21 +24,25 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 ## 🚀 Quick Start
 
 ### Interactive Mode (Recommended)
+
 ```bash
 ./gtlogs-helper.py
 ```
 
 ### Upload Example
+
 ```bash
 ./gtlogs-helper.py 145980 RED-172041 -f /path/to/file.tar.gz --execute
 ```
 
 ### Directory Upload with Retry and Verification (v1.6.0+)
+
 ```bash
 ./gtlogs-helper.py 145980 --dir /path/to/directory --max-retries 5 --verify --execute
 ```
 
 ### Download Example
+
 ```bash
 ./gtlogs-helper.py --download ZD-145980
 ```
@@ -45,15 +51,22 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 
 ## 🏷️ Latest Release
 
-**v1.6.0** - Upload/Download Resume with Retry and Verification
+**v1.6.1** - Performance & UX Improvements
 
 **New in this release:**
-- 🔄 Resume interrupted uploads/downloads automatically
-- 🔁 Automatic retry with exponential backoff (configurable attempts)
-- ✅ Upload verification via S3 file size validation
-- 💾 Persistent state management across interruptions
-- 🎛️ New CLI arguments: `--max-retries`, `--verify`, `--no-resume`, `--clean-state`
-- 🐛 Critical bug fix: Auto-update now uses proper semantic versioning
+
+- ⚡ Fast SSO auth check - Local cache validation (<100ms) before network calls
+- 🐛 Debug flag - New `--debug` flag for troubleshooting timing and authentication
+- 🔗 Zendesk URL support - Paste ticket URLs directly
+- 📍 Full path display - Downloads show complete absolute path
+- 🔧 Type safety - Fixed all Pylance warnings for better IDE support
+- 📅 Datetime fix - Python 3.11+ compatibility
+
+**Previous release (v1.6.0):**
+
+- Resume/retry capability with exponential backoff
+- Upload verification and state management
+- CLI arguments: `--max-retries`, `--verify`, `--no-resume`, `--clean-state`
 
 > **Note:** See [Roadmap](Roadmap) for all completed features and future plans.
 
@@ -62,6 +75,7 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 ## ✨ Key Features
 
 ### 📤 Upload Capabilities
+
 - Two upload scenarios: **ZD-only** (most common) and **ZD+Jira** (Engineering escalation)
 - Batch upload multiple files to same destination
 - **Directory upload** with preserved structure and pattern filtering
@@ -70,6 +84,7 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 - **Dry-run mode** for previewing uploads without execution
 
 ### 📥 Download Capabilities
+
 - Download from full S3 paths or ticket IDs
 - List and select files from S3 directories
 - Batch download with progress tracking
@@ -77,6 +92,7 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 - Real-time progress bars with speed and ETA
 
 ### ⚡ User Experience
+
 - **Lightning-fast interactive mode** with auto-submit prompts (v1.5.x)
 - Input history with arrow key navigation
 - ESC key for immediate exit
@@ -89,11 +105,13 @@ GT Logs Helper is a comprehensive command-line tool that streamlines the managem
 ## 📚 Documentation
 
 ### 👥 User Documentation
+
 - **[Getting Started](Getting-Started)** - Installation and quick start guide
 - **[Usage Examples](Usage-Examples)** - Detailed usage scenarios and workflows
 - **[Command Reference](Command-Reference)** - Complete command-line options
 
 ### 🔧 Developer Documentation
+
 - **[Development Guide](Development-Guide)** - Contributing and development guidelines
 - **[Testing](Testing)** - Testing documentation and guidelines
 - **[Roadmap](Roadmap)** - Feature roadmap and future plans
@@ -127,7 +145,8 @@ alias gtlogs="/path/to/gtlogs-helper/gtlogs-helper.py"
 ## 💬 Support
 
 For questions or issues:
-- **Contact:** marko.trapani@redis.com
+
+- **Contact:** <marko.trapani@redis.com>
 - **GitHub:** [markotrapani/gtlogs-helper](https://github.com/markotrapani/gtlogs-helper)
 
 * * *

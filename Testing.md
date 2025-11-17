@@ -4,8 +4,8 @@ Comprehensive testing documentation for GT Logs Helper.
 
 ## Test Status
 
-**Current Version:** v1.6.0
-**Last Updated:** 2025-11-14
+**Current Version:** v1.6.1
+**Last Updated:** 2025-01-17
 **Automated Tests:** ✅ 45/45 passing
 **Manual Tests:** ✅ Passing
 
@@ -116,17 +116,20 @@ The automated test suite covers:
 ### 1. Basic Functionality
 
 #### Version and Help
+
 ```bash
 ./gtlogs-helper.py --version
 ./gtlogs-helper.py -h
 ```
 
 **Expected:**
+
 - ✅ Version displays correctly
 - ✅ Help text shows all options
 - ✅ Update check runs automatically
 
 #### Configuration Management
+
 ```bash
 ./gtlogs-helper.py --show-config
 ./gtlogs-helper.py --set-profile my-profile
@@ -134,6 +137,7 @@ The automated test suite covers:
 ```
 
 **Expected:**
+
 - ✅ Config saved to `~/.gtlogs-config.ini`
 - ✅ Profile persists across sessions
 - ✅ Default profile displayed correctly
@@ -143,6 +147,7 @@ The automated test suite covers:
 ### 2. Upload Mode
 
 #### Single File Upload
+
 ```bash
 # Create test file
 echo "test" > test.txt
@@ -161,12 +166,14 @@ rm test.txt
 ```
 
 **Expected:**
+
 - ✅ Generates correct S3 paths
 - ✅ AWS command properly formatted
 - ✅ File validation works
 - ✅ Execution triggers AWS CLI
 
 #### Batch Upload (v1.2.0+)
+
 ```bash
 # Create test files
 echo "file1" > /tmp/test1.tar.gz
@@ -185,6 +192,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ All files validated before upload
 - ✅ Progress tracking (X/Y files)
 - ✅ Success/failure summary
@@ -192,6 +200,7 @@ rm /tmp/test*.tar.gz
 - ✅ Individual errors don't stop batch
 
 #### Interactive Batch Upload
+
 ```bash
 ./gtlogs-helper.py
 # Choose: 1 (Upload)
@@ -201,6 +210,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Comma-separated paths accepted
 - ✅ Option to add more files
 - ✅ Shows file count before upload
@@ -210,6 +220,7 @@ rm /tmp/test*.tar.gz
 ### 3. Download Mode
 
 #### File Listing
+
 ```bash
 # List from ticket ID
 ./gtlogs-helper.py --download ZD-145980
@@ -222,11 +233,13 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Files listed correctly
 - ✅ File selection prompt appears
 - ✅ 'a' shortcut downloads all files (v1.2.0+)
 
 #### File Download
+
 ```bash
 # Interactive selection
 ./gtlogs-helper.py --download ZD-145980
@@ -241,6 +254,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Files download to correct location
 - ✅ Progress indicators show
 - ✅ Success/failure messages clear
@@ -251,6 +265,7 @@ rm /tmp/test*.tar.gz
 ### 4. Input Validation
 
 #### Zendesk ID Validation
+
 ```bash
 # Valid formats
 ./gtlogs-helper.py 145980 RED-172041        # ✓
@@ -263,10 +278,12 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Valid formats accepted
 - ❌ Invalid formats rejected with clear error
 
 #### Jira ID Validation
+
 ```bash
 # Valid formats
 ./gtlogs-helper.py 145980 RED-172041        # ✓
@@ -280,11 +297,13 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Valid formats accepted
 - ✅ Auto-formatting works (RED172041 → RED-172041)
 - ❌ Invalid formats rejected with clear error
 
 #### File Path Validation
+
 ```bash
 # Valid paths
 ./gtlogs-helper.py 145980 -f /existing/file.tar.gz      # ✓
@@ -296,6 +315,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Valid paths accepted
 - ✅ Tilde expansion works
 - ❌ Non-existent files rejected
@@ -306,6 +326,7 @@ rm /tmp/test*.tar.gz
 ### 5. Interactive Mode Features
 
 #### Keyboard Controls
+
 ```bash
 ./gtlogs-helper.py
 # Test each control:
@@ -318,6 +339,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ ESC exits immediately (standalone ESC only)
 - ✅ Arrow keys don't trigger exit
 - ✅ Ctrl+C shows "Exiting..." message
@@ -326,6 +348,7 @@ rm /tmp/test*.tar.gz
 - ✅ Exit commands work at any prompt
 
 #### Auto-Submit Prompts (v1.5.x)
+
 ```bash
 ./gtlogs-helper.py
 # Test auto-submit on:
@@ -336,12 +359,14 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Single keypress submits ('y', 'n', '1', '2', 'u', 'd')
 - ✅ Enter key uses smart default
 - ✅ Invalid keys re-prompt (e.g., 'x' → error → retry)
 - ✅ Graceful ESC/Ctrl+C at all prompts
 
 #### Mode Selection UX (v1.5.x)
+
 ```bash
 ./gtlogs-helper.py
 # Observe:
@@ -351,12 +376,14 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ Visual icons display correctly
 - ✅ Shortcuts [U] and [D] shown
 - ✅ Default choice indicated
 - ✅ Consistent formatting
 
 #### Input History
+
 ```bash
 ./gtlogs-helper.py
 # Enter some values
@@ -366,6 +393,7 @@ rm /tmp/test*.tar.gz
 ```
 
 **Expected:**
+
 - ✅ History saved to `~/.gtlogs-history.json`
 - ✅ UP arrow shows previous inputs
 - ✅ DOWN arrow moves forward in history
@@ -377,6 +405,7 @@ rm /tmp/test*.tar.gz
 ### 6. AWS Authentication
 
 #### Authentication Check
+
 ```bash
 # Logout first (if possible)
 aws sso logout --profile gt-logs
@@ -386,12 +415,14 @@ aws sso logout --profile gt-logs
 ```
 
 **Expected:**
+
 - ✅ Detects no authentication
 - ✅ Prompts for AWS SSO login
 - ✅ Runs `aws sso login --profile <profile>`
 - ✅ Proceeds with upload after login
 
 #### Already Authenticated
+
 ```bash
 # Login first
 aws sso login --profile gt-logs
@@ -401,6 +432,7 @@ aws sso login --profile gt-logs
 ```
 
 **Expected:**
+
 - ✅ Detects existing authentication
 - ✅ Skips login prompt
 - ✅ Proceeds directly to upload
@@ -410,24 +442,28 @@ aws sso login --profile gt-logs
 ### 7. Self-Update Mechanism
 
 #### Automatic Update Check
+
 ```bash
 ./gtlogs-helper.py
 # Observe startup update check
 ```
 
 **Expected:**
+
 - ✅ Checks GitHub for new releases
 - ✅ Shows update prompt if available
 - ✅ Allows choosing 'y' (update) or 'n' (skip)
 - ✅ Continues if no update available
 
 #### Manual Update Check
+
 ```bash
 ./gtlogs-helper.py --version
 # Or press Ctrl+U during interactive mode
 ```
 
 **Expected:**
+
 - ✅ Shows current version
 - ✅ Checks for updates
 - ✅ Offers to install if available
@@ -437,6 +473,7 @@ aws sso login --profile gt-logs
 ## Edge Cases and Error Handling
 
 ### File Handling
+
 ```bash
 # Spaces in filenames
 touch "test file with spaces.tar.gz"
@@ -458,6 +495,7 @@ ln -s test.txt test-link.txt
 ```
 
 **Expected:**
+
 - ✅ Spaces handled correctly
 - ✅ Special characters work
 - ✅ Symlinks followed and validated
@@ -469,6 +507,7 @@ ln -s test.txt test-link.txt
 ## Test Data Preparation
 
 ### Create Test Files
+
 ```bash
 # Create temporary test files
 echo "test content 1" > /tmp/test1.tar.gz
@@ -483,6 +522,7 @@ ln -s /tmp/test1.tar.gz /tmp/test-link.tar.gz
 ```
 
 ### Cleanup Test Files
+
 ```bash
 rm -f /tmp/test*.tar.gz
 rm -f "/tmp/test file with spaces.tar.gz"
@@ -496,17 +536,20 @@ rm -f /tmp/test-link.tar.gz
 ### Common Issues
 
 **Terminal not restoring after ESC test:**
+
 ```bash
 reset  # Restore terminal to normal state
 ```
 
 **AWS authentication fails:**
+
 ```bash
 aws sso login --profile gt-logs
 aws sts get-caller-identity --profile gt-logs  # Verify auth
 ```
 
 **Tests fail on specific platform:**
+
 - macOS: Should work fully (termios available)
 - Linux: Should work fully (termios available)
 - Windows: ESC detection may not work (termios unavailable)

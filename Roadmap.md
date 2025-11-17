@@ -2,13 +2,46 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.6.0
+## Current Version: v1.6.1
 
-**Upload/Download Resume with Retry and Verification**
+### Performance & UX Improvements
 
 ---
 
 ## Recently Completed
+
+### v1.6.1 - Performance & UX Improvements
+
+- ✅ **Fast SSO Authentication** - Dramatically improved authentication speed
+  - Local SSO cache validation (<100ms) before network calls
+  - Reduced network timeout from 10s to 5s
+  - Smart fallback to AWS STS API when cache is inconclusive
+
+- ✅ **Debug Flag** - New `--debug` flag for troubleshooting
+  - Shows detailed timing for authentication checks
+  - Displays SSO cache validation steps
+  - Optional - only enabled when explicitly requested
+
+- ✅ **Zendesk URL Support** - Paste ticket URLs directly
+  - Automatically extracts ticket ID from URLs
+  - Supports `/agent/tickets/` and `/tickets/` paths
+  - Works with any Zendesk subdomain
+  - Clear error messages for invalid URLs
+
+- ✅ **Full Path Display** - Downloads show complete absolute path
+  - Previously showed only filename
+  - Now displays full path to downloaded file
+  - Helps users locate files immediately
+
+- ✅ **Type Safety** - Fixed all Pylance warnings
+  - Added proper type hints throughout codebase
+  - Better IDE support and autocomplete
+  - Improved code maintainability
+
+- ✅ **Datetime Compatibility** - Python 3.11+ support
+  - Fixed datetime.utcnow() deprecation warning
+  - Uses timezone-aware datetime handling
+  - Future-proofs for Python 3.12+
 
 ### v1.6.0 - Upload/Download Resume
 
@@ -236,7 +269,8 @@ Have a feature request or idea? Please:
 
 ## Roadmap Updates
 
-This roadmap is reviewed and updated with each release. Priorities may shift based on:
+This roadmap is reviewed and updated with each release. Priorities may shift
+based on:
 
 - User feedback and feature requests
 - Critical bugs or security issues
@@ -245,4 +279,4 @@ This roadmap is reviewed and updated with each release. Priorities may shift bas
 
 ---
 
-**Last Updated:** 2025-11-14 (v1.6.0 - Resume/retry functionality with verification)
+**Last Updated:** 2025-01-17 (v1.6.1 - Performance & UX improvements)
