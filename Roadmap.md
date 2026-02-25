@@ -2,13 +2,75 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.6.1
+## Current Version: v1.8.0
 
-### Performance & UX Improvements
+### Display S3 Paths in Upload Summary
 
 ---
 
 ## Recently Completed
+
+### v1.8.0 - Display S3 Paths in Upload Summary
+
+- ✅ **Full S3 paths in upload summary** - After batch or directory uploads,
+  the summary now displays full S3 paths for all successfully uploaded files
+- ✅ **Easy copy/share** - Copy exact file locations directly from output
+
+### v1.7.9 - Improved Download Selection UX
+
+- ✅ **Smarter download defaults** - Press Enter (empty input) now downloads
+  all files instead of cancelling
+- ✅ **Cancel with 'c'** - Enter `c` to cancel instead of pressing Enter
+- ✅ `all` and `a` shortcuts still work for explicit selection
+
+### v1.7.7 - Progress Bar Fix
+
+- ✅ **Progress bar fix** - Fixed progress bar displaying on multiple lines
+  instead of updating in place
+- ✅ Uses ANSI escape sequences for proper in-place line updates
+
+### v1.7.6 - Menu Formatting
+
+- ✅ Minor formatting adjustment to interactive menu spacing
+
+### v1.7.5 - Interactive Settings Menu
+
+- ✅ **New Settings menu** - Press `3` or `S` in interactive mode to configure
+  defaults without using CLI flags
+- ✅ **Configure AWS profile** - Set default AWS profile from interactive menu
+- ✅ **Configure download directory** - Set default download location with guided
+  prompts and automatic directory creation
+
+### v1.7.3 - Smart Download Directory
+
+- ✅ **Configurable download directory** - Set a default download location with
+  `--set-download-dir ~/Downloads/packages`
+- ✅ **Auto-organized by Zendesk ticket** - Downloads automatically go into
+  subfolders named by ticket number
+- ✅ **Smart path suggestions** - Interactive mode suggests the configured path,
+  just press Enter to accept
+
+### v1.7.1 - Jira-Based Download & Smart Fallback
+
+- ✅ **Jira-based download** - Download packages using just Jira URL or ID,
+  automatically finds associated Zendesk ticket
+- ✅ **Smart S3 search** - Searches both `zendesk-tickets/` and `exa-to-gt/`
+  locations for ZD tickets
+- ✅ **Directory auto-detection** - Handles paths without trailing slashes
+
+### v1.7.0 - Smart Input Detection & URL Decoding
+
+- ✅ **Smart clipboard detection** - Automatic format recognition with helpful
+  feedback for pasted input
+- ✅ **URL decoding** - Handles special characters like `%20`, `%2B` in S3 paths
+- ✅ **Enhanced input validation** - Better error messages showing detected
+  format and expected formats
+
+### v1.6.2 - Enhanced Input Format Support
+
+- ✅ **Jira URL support** - Paste Jira ticket URLs directly
+- ✅ **Partial S3 path support** - Paste S3 keys without full URIs
+- ✅ **Tilde expansion fix** - `~` now correctly expands in download paths
 
 ### v1.6.1 - Performance & UX Improvements
 
@@ -279,4 +341,4 @@ based on:
 
 ---
 
-**Last Updated:** 2025-01-17 (v1.6.1 - Performance & UX improvements)
+**Last Updated:** 2026-01-20 (v1.8.0 - Display S3 paths in upload summary)

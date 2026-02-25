@@ -51,22 +51,23 @@ management of customer support packages with AWS S3. It provides:
 
 ## 🏷️ Latest Release
 
-**v1.6.1** - Performance & UX Improvements
+**v1.8.0** - Display S3 Paths in Upload Summary
 
 **New in this release:**
 
-- ⚡ Fast SSO auth check - Local cache validation (<100ms) before network calls
-- 🐛 Debug flag - New `--debug` flag for troubleshooting timing and authentication
-- 🔗 Zendesk URL support - Paste ticket URLs directly
-- 📍 Full path display - Downloads show complete absolute path
-- 🔧 Type safety - Fixed all Pylance warnings for better IDE support
-- 📅 Datetime fix - Python 3.11+ compatibility
+- 📁 Full S3 paths in upload summary - After batch or directory uploads,
+  the summary displays full S3 paths for all successfully uploaded files
+- 📋 Easy to copy/share exact file locations from the output
 
-**Previous release (v1.6.0):**
+**Recent releases:**
 
-- Resume/retry capability with exponential backoff
-- Upload verification and state management
-- CLI arguments: `--max-retries`, `--verify`, `--no-resume`, `--clean-state`
+- **v1.7.9** - Improved download selection UX (Enter downloads all, `c` to cancel)
+- **v1.7.7** - Fixed progress bar displaying on multiple lines
+- **v1.7.6** - Menu formatting improvements
+- **v1.7.5** - Interactive Settings menu (press `3` or `S`)
+- **v1.7.3** - Smart download directory with auto-organized ticket subfolders
+- **v1.7.1** - Jira-based download and smart S3 search fallback
+- **v1.7.0** - Smart clipboard detection and URL decoding
 
 > **Note:** See [Roadmap](Roadmap) for all completed features and future plans.
 
