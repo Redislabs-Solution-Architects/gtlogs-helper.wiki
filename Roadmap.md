@@ -2,13 +2,38 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.8.0
+## Current Version: v1.9.4
 
-### Display S3 Paths in Upload Summary
+### Zendesk URL Support & Enhanced Text Editing
 
 ---
 
 ## Recently Completed
+
+### v1.9.4 - Zendesk URL Support in Upload Mode
+
+- ✅ **Zendesk URL support** - Paste full Zendesk URLs in upload ticket prompt
+
+### v1.9.3 - Cursor Navigation in Text Input
+
+- ✅ **Left/right arrow keys** - Move cursor within text to edit anywhere
+- ✅ **Multi-line paste fix** - Backspace crosses line boundaries correctly
+- ✅ **Home/End, Delete, Ctrl+A/E/K** - Full keyboard editing support
+
+### v1.9.2 - Warp Terminal Fix
+
+- ✅ **Arrow key fix** - Fixed directory selector cancelling on arrow keys in Warp
+
+### v1.9.0 - Interactive Directory File Selection
+
+- ✅ **Interactive selector** - Arrow key navigation with Space to toggle
+- ✅ **Color-coded display** - Directories in cyan, files in white
+- ✅ **Smart grouping** - Subdirectories collapsed into single items
+- ✅ **Fixed retry bug** - File path retry now re-prompts correctly
+
+### v1.8.1 - RDSC Jira Prefix Support
+
+- ✅ **RDSC- prefix** - Added alongside RED- and MOD- for RDI issues
 
 ### v1.8.0 - Display S3 Paths in Upload Summary
 
@@ -341,4 +366,4 @@ based on:
 
 ---
 
-**Last Updated:** 2026-01-20 (v1.8.0 - Display S3 paths in upload summary)
+**Last Updated:** 2026-03-15 (v1.9.4 - Zendesk URL support & enhanced text editing)

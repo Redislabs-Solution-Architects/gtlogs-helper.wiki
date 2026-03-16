@@ -51,23 +51,25 @@ management of customer support packages with AWS S3. It provides:
 
 ## 🏷️ Latest Release
 
-**v1.8.0** - Display S3 Paths in Upload Summary
+**v1.9.4** - Zendesk URL Support & Enhanced Text Editing
 
 **New in this release:**
 
-- 📁 Full S3 paths in upload summary - After batch or directory uploads,
-  the summary displays full S3 paths for all successfully uploaded files
-- 📋 Easy to copy/share exact file locations from the output
+- 🔗 Zendesk URL support in upload mode ticket prompt
+- ⬅️➡️ Left/right arrow cursor navigation in text input
+- 📋 Multi-line paste backspace fix
+- ⌨️ Home/End, Delete, Ctrl+A/E/K keyboard shortcuts
+- 📂 Interactive directory file selector with color-coded display
+- 🎯 RDSC- Jira prefix support for RDI issues
 
 **Recent releases:**
 
-- **v1.7.9** - Improved download selection UX (Enter downloads all, `c` to cancel)
-- **v1.7.7** - Fixed progress bar displaying on multiple lines
-- **v1.7.6** - Menu formatting improvements
-- **v1.7.5** - Interactive Settings menu (press `3` or `S`)
-- **v1.7.3** - Smart download directory with auto-organized ticket subfolders
-- **v1.7.1** - Jira-based download and smart S3 search fallback
-- **v1.7.0** - Smart clipboard detection and URL decoding
+- **v1.9.3** - Cursor navigation and multi-line editing in text input
+- **v1.9.2** - Arrow key fix for Warp terminal
+- **v1.9.0** - Interactive directory file selector (arrow keys, Space toggle, color-coded)
+- **v1.8.1** - RDSC- Jira prefix support
+- **v1.8.0** - Full S3 paths in upload summary
+- **v1.7.9** - Improved download selection UX
 
 > **Note:** See [Roadmap](Roadmap) for all completed features and future plans.
 
