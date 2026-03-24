@@ -4,8 +4,8 @@ Comprehensive testing documentation for GT Logs Helper.
 
 ## Test Status
 
-**Current Version:** v1.9.4
-**Last Updated:** 2026-03-15
+**Current Version:** v1.9.6
+**Last Updated:** 2026-03-24
 **Automated Tests:** ✅ 45/45 passing
 **Manual Tests:** ✅ Passing
 

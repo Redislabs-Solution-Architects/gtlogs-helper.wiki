@@ -51,19 +51,16 @@ management of customer support packages with AWS S3. It provides:
 
 ## 🏷️ Latest Release
 
-**v1.9.4** - Zendesk URL Support & Enhanced Text Editing
+**v1.9.6** - Spaces in File Paths Fix
 
 **New in this release:**
 
-- 🔗 Zendesk URL support in upload mode ticket prompt
-- ⬅️➡️ Left/right arrow cursor navigation in text input
-- 📋 Multi-line paste backspace fix
-- ⌨️ Home/End, Delete, Ctrl+A/E/K keyboard shortcuts
-- 📂 Interactive directory file selector with color-coded display
-- 🎯 RDSC- Jira prefix support for RDI issues
+- 🐛 Quoted AWS CLI commands for files with spaces in names
+- 🐛 Backslash-escaped spaces from drag-and-drop properly handled
 
 **Recent releases:**
 
+- **v1.9.4** - Zendesk URL support in upload mode ticket prompt
 - **v1.9.3** - Cursor navigation and multi-line editing in text input
 - **v1.9.2** - Arrow key fix for Warp terminal
 - **v1.9.0** - Interactive directory file selector (arrow keys, Space toggle, color-coded)

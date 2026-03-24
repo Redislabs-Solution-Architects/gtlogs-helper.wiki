@@ -2,13 +2,20 @@
 
 Development roadmap and feature priorities for GT Logs Helper.
 
-## Current Version: v1.9.4
+## Current Version: v1.9.6
 
-### Zendesk URL Support & Enhanced Text Editing
+### Spaces in File Paths Fix
 
 ---
 
 ## Recently Completed
+
+### v1.9.6 - Spaces in File Paths Fix
+
+- ✅ **Quoted AWS CLI commands** - Files with spaces in their names now upload
+  correctly to S3
+- ✅ **Drag-and-drop path fix** - Backslash-escaped spaces from terminal
+  drag-and-drop are stripped before validation
 
 ### v1.9.4 - Zendesk URL Support in Upload Mode
 
@@ -366,4 +373,4 @@ based on:
 
 ---
 
-**Last Updated:** 2026-03-15 (v1.9.4 - Zendesk URL support & enhanced text editing)
+**Last Updated:** 2026-03-24 (v1.9.6 - Spaces in file paths fix)

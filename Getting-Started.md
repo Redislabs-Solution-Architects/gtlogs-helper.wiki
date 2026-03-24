@@ -102,7 +102,7 @@ You'll see:
 
 ```text
 ======================================================================
-GT Logs Helper v1.9.4 - Interactive Mode
+GT Logs Helper v1.9.6 - Interactive Mode
 ======================================================================
 
 Upload and download Redis Support packages to/from S3
