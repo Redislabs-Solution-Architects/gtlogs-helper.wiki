@@ -30,7 +30,7 @@ aws configure list --profile gt-logs
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/markotrapani/gtlogs-helper.git
+git clone https://github.com/Redislabs-Solution-Architects/gtlogs-helper.git
 cd gtlogs-helper
 ```
 
@@ -316,4 +316,4 @@ For questions or issues:
 - Contact: <marko.trapani@redis.com>
 - GitHub Issues: [gtlogs-helper issues][gh-issues]
 
-[gh-issues]: https://github.com/markotrapani/gtlogs-helper/issues
+[gh-issues]: https://github.com/Redislabs-Solution-Architects/gtlogs-helper/issues

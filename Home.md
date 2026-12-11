@@ -122,7 +122,7 @@ management of customer support packages with AWS S3. It provides:
 
 ```bash
 # Clone the repository
-git clone https://github.com/markotrapani/gtlogs-helper.git
+git clone https://github.com/Redislabs-Solution-Architects/gtlogs-helper.git
 cd gtlogs-helper
 
 # Make executable
@@ -147,7 +147,7 @@ alias gtlogs="/path/to/gtlogs-helper/gtlogs-helper.py"
 For questions or issues:
 
 - **Contact:** <marko.trapani@redis.com>
-- **GitHub:** [markotrapani/gtlogs-helper](https://github.com/markotrapani/gtlogs-helper)
+- **GitHub:** [Redislabs-Solution-Architects/gtlogs-helper](https://github.com/Redislabs-Solution-Architects/gtlogs-helper)
 
 * * *
 

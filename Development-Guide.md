@@ -26,7 +26,7 @@ This guide provides guidelines for contributing to GT Logs Helper.
 
 ```bash
 # Clone the repository
-git clone https://github.com/markotrapani/gtlogs-helper.git
+git clone https://github.com/Redislabs-Solution-Architects/gtlogs-helper.git
 cd gtlogs-helper
 
 # Make the script executable
